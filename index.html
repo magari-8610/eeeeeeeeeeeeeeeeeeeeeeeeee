@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逆張りジャンル・レコメンド</title>
+<meta name="description" content="聴いた曲を選ぶと、その曲とは違うジャンルの、あまり聴かれていない曲をおすすめします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">OFF-GENRE RECOMMENDER</p>
+  <h1>いつもと違う<em>ジャンル</em>の曲へ。</h1>
+  <p class="lead">聴いた曲を選ぶと、そのジャンルと<strong>重ならない</strong>、しかも調査で<strong>あまり聴かれていない</strong>ジャンルの曲を提案します。</p>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-label="設定">
+    <div class="step">
+      <h2><span class="num">1</span>聴いた曲を選ぶ</h2>
+      <div class="search">
+        <input id="songSearch" type="search" placeholder="曲名・アーティスト名で検索" autocomplete="off" aria-label="曲を検索">
+        <ul id="songResults" class="results" hidden></ul>
+      </div>
+      <div id="picked" class="chips" aria-live="polite"></div>
+      <button id="sample" class="link" type="button">サンプルで試す</button>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">2</span>ほかに避けたいジャンル <small>(任意)</small></h2>
+      <input id="genreFilter" type="search" placeholder="ジャンルを絞り込み" aria-label="ジャンルを絞り込み">
+      <div id="genreList" class="chips genre-pick"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">3</span>おすすめの傾向</h2>
+      <label class="slider">
+        <span class="row"><span>雰囲気が近い</span><span>珍しさ優先</span></span>
+        <input id="rarity" type="range" min="0" max="100" value="60">
+        <span id="rarityHint" class="hint"></span>
+      </label>
+      <fieldset class="seg">
+        <legend>ジャンルの重なり判定</legend>
+        <label><input type="radio" name="mode" value="strict" checked><span>厳密<br><small>全タグが重ならない</small></span></label>
+        <label><input type="radio" name="mode" value="primary"><span>ゆるめ<br><small>主ジャンルだけ違う</small></span></label>
+      </fieldset>
+      <label class="check"><input id="diversify" type="checkbox" checked>おすすめ同士のジャンルも散らす</label>
+      <label class="check"><input id="skipArtist" type="checkbox" checked>選んだ曲と同じアーティストは除く</label>
+      <label class="count">表示件数
+        <select id="topN"><option>5</option><option selected>8</option><option>12</option><option>20</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="out" aria-label="おすすめ結果">
+    <div class="out-head">
+      <h2>おすすめ</h2>
+      <button id="reroll" class="ghost" type="button">別の候補を出す</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <ol id="cards" class="cards"></ol>
+    <details class="dist">
+      <summary>ジャンル別の「聴かれ度」を見る</summary>
+      <p class="note">調査データでそのジャンルのタグが付いた曲の数。少ないほど「あまり聴かれていない」ジャンルです。</p>
+      <div id="bars"></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>データ：調査リスト（<span id="nSongs"></span>曲 / <span id="nGenres"></span>ジャンル）。ジャンルのタグは Chosic の表記を表記ゆれ補正して使用。ジャンル情報のない曲は対象外です。</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
